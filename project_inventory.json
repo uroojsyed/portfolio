@@ -1,91 +1,169 @@
-
 [
-    {
-        "slug": "islamic-relief-ux",
-        "name": "Islamic Relief Canada — Website Redesign",
-        "section": "Professional Work",
-        "category": "UX & Web",
-        "date": "2023",
-        "hero_asset": "irc-full.png"
-    },
-    {
-        "slug": "giving-tuesday",
-        "name": "Giving Tuesday — Digital Fundraising Campaign",
-        "section": "Professional Work",
-        "category": "Marketing & Analytics",
-        "date": "2022",
-        "hero_asset": "irc-full.png"
-    },
-    {
-        "slug": "mississauga-fire",
-        "name": "City of Mississauga — Digital Experience & Content",
-        "section": "Professional Work",
-        "category": "UX & Web",
-        "date": "2024",
-        "hero_asset": "mississauga-full.png"
-    },
-    {
-        "slug": "youth-gravity",
-        "name": "Youth Gravity — Identity & Impact the Outcome",
-        "section": "Professional Work",
-        "category": "Brand & Campaign",
-        "date": "2021",
-        "hero_asset": "logo yg.png"
-    },
-    {
-        "slug": "utm-fire-campaign",
-        "name": "University of Toronto — Virtual Fire Safety Campaign",
-        "section": "Professional Work",
-        "category": "Visual Communications",
-        "date": "2020",
-        "hero_asset": "fmp1.jpg"
-    },
-    {
-        "slug": "bank-marketing",
-        "name": "Bank Marketing, Predictive Analysis",
-        "section": "Coursework",
-        "category": "Data Science",
-        "date": "2022",
-        "hero_asset": "bankmarketing.png"
-    },
-    {
-        "slug": "aed-analysis",
-        "name": "Toronto Public Access AED Locations",
-        "section": "Coursework",
-        "category": "Data Science",
-        "date": "2026",
-        "hero_asset": "torontoaed.png"
-    },
-    {
-        "slug": "human-centred-ai",
-        "name": "Human-Centred AI — Explainability & Fairness",
-        "section": "Coursework",
-        "category": "Data Science",
-        "date": "2026",
-        "hero_asset": "project3.png"
-    },
-    {
-        "slug": "hasid",
-        "name": "HASiD — Streetwear & Digital Experience",
-        "section": "Passion Projects",
-        "category": "Creative UX",
-        "date": "2021",
-        "hero_asset": "hasidt.png"
-    },
-    {
-        "slug": "roohi-studio",
-        "name": "Roohi Studio — Art & Illustration",
-        "section": "Creative Work",
-        "category": "Fine Art",
-        "date": "Ongoing",
-        "hero_asset": "portrait1.jpeg"
-    },
-    {
-        "slug": "zakat-calculator",
-        "name": "Human Appeal Canada — Zakat Calculator Redesign",
-        "section": "Professional Work",
-        "category": "Analytics & UX",
-        "date": "2026",
-        "hero_asset": "humanappeal.png"
-    }
+  {
+    "slug": "toronto-shelter-analysis",
+    "title": "Toronto’s Shelter System",
+    "date": "2026",
+    "kind": "Academic research",
+    "category": "analytics",
+    "label": "Public-sector analytics · Geospatial data",
+    "desc": "Examining shelter demand, capacity, demographics and neighbourhood distribution using five municipal data sources.",
+    "tags": [
+      "Python",
+      "Pandas",
+      "GeoPandas",
+      "Forecasting"
+    ],
+    "image": "images/project-evidence/shelter-historical-use.png",
+    "alt": "Monthly average daily shelter use, 2021 to 2026, from the team report",
+    "result": "289,793 daily program records · 158 neighbourhoods"
+  },
+  {
+    "slug": "zakat-calculator",
+    "title": "Human Appeal — Zakat Calculator",
+    "date": "2026",
+    "kind": "Professional project",
+    "category": "analytics ux",
+    "label": "Product analytics · UX",
+    "desc": "Turning acquisition and interaction data into an interactive calculator prototype and evaluation plan.",
+    "tags": [
+      "GA4",
+      "Hotjar",
+      "Figma"
+    ],
+    "visual": "zakat",
+    "result": "Prototype + proposed measurement framework"
+  },
+  {
+    "slug": "aed-analysis",
+    "title": "Toronto Public Access AED Analysis",
+    "date": "2026",
+    "kind": "Academic research",
+    "category": "analytics information",
+    "label": "Public data · Data quality",
+    "desc": "Cleaning public AED records to examine distribution, record completeness and ambiguous duplicates.",
+    "tags": [
+      "Python",
+      "Pandas",
+      "Open data"
+    ],
+    "visual": "aed",
+    "result": "6 exploratory analyses · reproducible dataset"
+  },
+  {
+    "slug": "boxing-reach-statistics",
+    "title": "Boxing Reach & Knockout Percentage",
+    "date": "2026",
+    "kind": "Academic research",
+    "category": "analytics",
+    "label": "Statistics · Quantitative research",
+    "desc": "Investigating whether reach is associated with knockout performance after controlling for other characteristics.",
+    "tags": [
+      "R",
+      "Regression",
+      "ANOVA"
+    ],
+    "image": "images/project-evidence/boxing-reach-scatterplot.png",
+    "alt": "Scatterplot of reach and knockout percentages with a fitted line",
+    "result": "201 boxers analyzed · 11.3% model R²"
+  },
+  {
+    "slug": "giving-tuesday",
+    "title": "Giving Tuesday — Campaign Analytics",
+    "date": "2022",
+    "kind": "Professional project",
+    "category": "analytics ux",
+    "label": "Fundraising · Business intelligence",
+    "desc": "Tracking campaign acquisition and developing reporting for a multi-channel digital fundraising initiative.",
+    "tags": [
+      "Looker Studio",
+      "UTMs",
+      "KPI reporting"
+    ],
+    "image": "images/irc-dashboard.webp",
+    "alt": "Actual Giving Tuesday analytics dashboard",
+    "result": "$84,145 raised in 24 hours · campaign outcome"
+  },
+  {
+    "slug": "mississauga-fire",
+    "title": "City of Mississauga — Digital Experience",
+    "date": "2023–2024",
+    "kind": "Professional project",
+    "category": "information ux",
+    "label": "Information management · Public services",
+    "desc": "Using research and content audits to improve the structure and accessibility of municipal fire-safety information.",
+    "tags": [
+      "Information architecture",
+      "AODA",
+      "Analytics"
+    ],
+    "visual": "city",
+    "result": "Revised sitemap, content and navigation"
+  },
+  {
+    "slug": "islamic-relief-ux",
+    "title": "Islamic Relief — Website Redesign",
+    "date": "2021–2023",
+    "kind": "Professional project",
+    "category": "ux information",
+    "label": "Accessibility · Digital experience",
+    "desc": "Heuristic evaluation, donor journeys, and a phased plan for updating a national nonprofit website.",
+    "tags": [
+      "UX research",
+      "Figma",
+      "Content design"
+    ],
+    "image": "images/irc-userflow.webp",
+    "alt": "Donor user journey diagram",
+    "result": "500+ older pages in phased update plan"
+  },
+  {
+    "slug": "bank-marketing",
+    "title": "Bank Marketing — Predictive Analysis",
+    "date": "2022",
+    "kind": "Academic research",
+    "category": "analytics",
+    "label": "Machine learning · Archived study",
+    "desc": "Comparing classification models and feature selection for bank marketing data; original validation report unavailable.",
+    "tags": [
+      "Python",
+      "Tableau",
+      "Classification"
+    ],
+    "image": "images/bankmarketing.png",
+    "alt": "Bank marketing project illustration",
+    "result": "4 model configurations · historical project"
+  },
+  {
+    "slug": "youth-gravity",
+    "title": "Youth Gravity — Identity & Impact",
+    "date": "2020–2021",
+    "kind": "Professional project",
+    "category": "information creative",
+    "label": "Nonprofit · Communications",
+    "desc": "Nonprofit branding, outreach strategy and impact reporting.",
+    "tags": [
+      "Branding",
+      "Reporting"
+    ],
+    "image": "images/yg_card.png",
+    "alt": "Youth Gravity project graphic",
+    "result": "Community-focused communications"
+  },
+  {
+    "slug": "hasid",
+    "title": "HASiD — Streetwear & Digital Experience",
+    "date": "2021",
+    "kind": "Independent project",
+    "category": "creative ux",
+    "label": "Creative design · Toronto diaspora",
+    "desc": "A multilingual streetwear identity and mobile shopping concept shaped by Toronto’s diaspora culture.",
+    "tags": [
+      "Adobe XD",
+      "UX/UI",
+      "Brand identity"
+    ],
+    "image": "images/hasid-collage.png",
+    "alt": "Original HASiD streetwear collage",
+    "result": "Original concept and interactive prototype"
+  }
 ]

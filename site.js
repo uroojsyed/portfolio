@@ -1,206 +1,91 @@
-/* ==========================================================================
-   SITE JAVASCRIPT
-   Shared by every page on the site.
+/* Static portfolio interaction: accessible navigation, category filters and image modal. */
+(() => {
+  const toggle = document.querySelector('.mobile-toggle');
+  const links = document.querySelector('.links');
+  function menu(open, restore = false) {
+    if (!toggle || !links) return;
+    links.classList.toggle('show', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.textContent = open ? '✕' : '☰';
+    if (restore) toggle.focus();
+  }
+  toggle?.addEventListener('click', () => menu(toggle.getAttribute('aria-expanded') !== 'true'));
+  links?.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('click', e => {
+    if (links?.classList.contains('show') && !e.target.closest('.nav')) menu(false);
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) menu(false); });
 
-   CONTENTS
-   01. Mobile navigation
-   02. Project filters
-   03. Project image modal
-   04. Project image fallback
-   ========================================================================== */
-
-
-/* ==========================================================================
-   01. MOBILE NAVIGATION
-   Opens and closes the dropdown menu on small screens.
-   ========================================================================== */
-
-const mobileToggle = document.querySelector('.mobile-toggle');
-const navLinks = document.querySelector('.links');
-
-// Breakpoint where the full desktop navigation is restored.
-// Keep in sync with the navigation media query in style.css.
-const DESKTOP_NAV_MIN_WIDTH = 901;
-
-
-/* ----------------------------------------
-   Open / close helper
----------------------------------------- */
-
-function setMenuOpen(isOpen) {
-
-    if (!mobileToggle || !navLinks) {
-        return;
-    }
-
-    navLinks.classList.toggle('show', isOpen);
-
-    mobileToggle.setAttribute('aria-expanded', String(isOpen));
-
-    // Swap the menu icon between hamburger and close.
-    mobileToggle.textContent = isOpen ? '✕' : '☰';
-
-}
-
-
-/* ----------------------------------------
-   Toggle button
----------------------------------------- */
-
-mobileToggle?.addEventListener('click', () => {
-
-    setMenuOpen(!navLinks.classList.contains('show'));
-
-});
-
-
-/* ----------------------------------------
-   Close the menu when a link is tapped
----------------------------------------- */
-
-navLinks?.addEventListener('click', e => {
-
-    if (e.target.closest('a')) {
-        setMenuOpen(false);
-    }
-
-});
-
-
-/* ----------------------------------------
-   Close the menu with the Escape key
----------------------------------------- */
-
-document.addEventListener('keydown', e => {
-
-    if (e.key === 'Escape') {
-        setMenuOpen(false);
-    }
-
-});
-
-
-/* ----------------------------------------
-   Reset the menu when resizing to desktop
----------------------------------------- */
-
-window.addEventListener('resize', () => {
-
-    if (window.innerWidth >= DESKTOP_NAV_MIN_WIDTH) {
-        setMenuOpen(false);
-    }
-
-});
-
-
-/* ==========================================================================
-   02. PROJECT FILTERS
-   Filters project cards by category on the work / coursework pages.
-   ========================================================================== */
-
-document.querySelectorAll('[data-filter]').forEach(button => {
-
-    button.addEventListener('click', () => {
-
-        // Update the active button.
-        document.querySelectorAll('[data-filter]').forEach(other => {
-            other.classList.remove('active');
-        });
-
-        button.classList.add('active');
-
-        // Show or hide cards to match the selected filter.
-        document.querySelectorAll('[data-group]').forEach(card => {
-
-            card.hidden =
-                button.dataset.filter !== 'All' &&
-                card.dataset.group !== button.dataset.filter;
-
-        });
-
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const cards = [...document.querySelectorAll('.project-catalog [data-group]')];
+  const status = document.querySelector('#filter-status');
+  filters.forEach(button => button.addEventListener('click', () => {
+    const selected = button.dataset.filter;
+    filters.forEach(b => {
+      b.classList.toggle('active', b === button);
+      b.setAttribute('aria-pressed', String(b === button));
     });
+    const visible = cards.filter(card => {
+      card.hidden = selected !== 'All' && !card.dataset.group.split(/\s+/).includes(selected);
+      return !card.hidden;
+    }).length;
+    if (status) status.textContent = selected === 'All' ? `Showing all ${visible} projects` : `Showing ${visible} project${visible === 1 ? '' : 's'}`;
+  }));
 
-});
-
-
-/* ==========================================================================
-   03. PROJECT IMAGE MODAL
-   Click an image to view it full screen.
-   ========================================================================== */
-
-const modal = document.querySelector('.modal');
-
-
-/* ----------------------------------------
-   Open the modal
----------------------------------------- */
-
-document.querySelectorAll('[data-zoom]').forEach(image => {
-
-    image.addEventListener('click', () => {
-
-        modal.querySelector('img').src = image.src;
-
-        modal.querySelector('img').alt = image.alt;
-
-        modal.classList.add('open');
-
-        modal.querySelector('button').focus();
-
-    });
-
-});
-
-
-/* ----------------------------------------
-   Close — button
----------------------------------------- */
-
-document.querySelector('.modal button')?.addEventListener('click', () => {
-
+  const modal = document.querySelector('.modal');
+  let previous;
+  if (modal) {
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Full-size project image');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+  function closeImage() {
+    if (!modal?.classList.contains('open')) return;
     modal.classList.remove('open');
-
-});
-
-
-/* ----------------------------------------
-   Close — click outside the image
----------------------------------------- */
-
-modal?.addEventListener('click', e => {
-
-    if (e.target === modal) {
-        modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    previous?.focus();
+  }
+  if (modal) document.querySelectorAll('img[data-zoom]').forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role','button');
+    img.setAttribute('aria-label', `Open full-size image: ${img.alt || 'Project image'}`);
+    function open() {
+      previous = img;
+      const full = modal.querySelector('img');
+      if (!full) return;
+      full.src = img.currentSrc || img.src;
+      full.alt = img.alt;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector('button')?.focus();
     }
-
-});
-
-
-/* ----------------------------------------
-   Close — Escape key
----------------------------------------- */
-
-document.addEventListener('keydown', e => {
-
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  modal?.querySelector('button')?.addEventListener('click', closeImage);
+  modal?.addEventListener('click', e => { if (e.target === modal) closeImage(); });
+  document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-        modal?.classList.remove('open');
+      if (modal?.classList.contains('open')) closeImage();
+      else if (links?.classList.contains('show')) menu(false, true);
     }
-
-});
-
-
-/* ==========================================================================
-   04. PROJECT IMAGE FALLBACK
-   Replaces a missing project image with a short message.
-   ========================================================================== */
-
-document.querySelectorAll('img[data-fallback]').forEach(image => {
-
-    image.addEventListener('error', () => {
-
-        image.parentElement.innerHTML =
-            '<span class="noimg">Project coming soon</span>';
-
-    });
-
-});
+    if (e.key === 'Tab' && modal?.classList.contains('open')) {
+      e.preventDefault(); modal.querySelector('button')?.focus();
+    }
+  });
+  document.querySelectorAll('img[data-fallback]').forEach(img => {
+    const onError = () => {
+      if (!img.parentElement) return;
+      const fallback = document.createElement('span');
+      fallback.className='noimg';
+      fallback.textContent=img.alt || 'Project image unavailable';
+      img.replaceWith(fallback);
+    };
+    img.addEventListener('error', onError, {once:true});
+    if (img.complete && !img.naturalWidth) onError();
+  });
+})();

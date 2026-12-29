@@ -1,86 +1,29 @@
-# Urooj Syed | Personal Portfolio
+# Urooj Syed — Portfolio
 
-A personal portfolio showcasing my professional work, academic projects, creative practice, and independent projects.
+Static GitHub Pages portfolio for Human-Centred Data Science, digital experience and creative practice.
 
-I'm a Master of Information student at the University of Toronto, focusing on Human-Centred Data Science. My background spans digital communications, website design, web development, and digital strategy. I'm interested in using data to identify trends, evaluate programs, inform decisions, and create meaningful improvements for communities.
+## Pages
+- `index.html` — recruiter-focused homepage
+- `coursework.html` — unified, filterable project directory (original URL retained)
+- `work.html` — professional experience
+- `about.html` — career and education timeline
+- `passion.html` — HASiD and Roohi Studio
+- `data-sketchbook.html` — short evidence-based research notes
+- `accessibility.html` — design statement
 
-This website brings together my multidisciplinary experience and documents my growing work in data analysis and programming.
+## Local preview
+Run `python3 -m http.server 8000` in the repository root, then visit http://localhost:8000/. No build step or dependencies required.
 
-## Portfolio Sections
+## Updating
+The site uses relative URLs to work under GitHub Pages’ /portfolio/ subdirectory. Keep the images/ and projects/ directories and the original Afsaneh font. Select new project evidence from verified datasets/report figures; distinguish individual work from team outcomes and prototypes from production implementations. Do not commit private progress reports, credentials, student numbers, or personal phone numbers.
 
-### Professional Work
+The public copies of academic reports and résumé omit student numbers/telephone. Report findings are drawn from the supplied academic reports; models have not been re-run.
 
-A collection of projects from my professional experience in digital communications, website development, content management, and digital strategy.
+## Apply this update to the existing GitHub repository
 
-Featured work includes projects involving:
-- Website redesign and development
-- UX/UI design and accessibility improvements
-- Digital fundraising and campaign analytics
-- Website management and content strategy
-- Digital experience improvements
+1. Back up or clone the existing repository.
+2. Extract the update ZIP. Copy its contents into the repository root (the folder containing index.html), merging the images/ and projects/ folders and replacing matching files. Do not replace the folders themselves or delete existing assets.
+3. Preview locally before committing. Check desktop and mobile widths, the new project and the résumé download.
+4. Commit all changes and push to the branch GitHub Pages is configured to publish from.
 
-### Coursework
-
-Academic projects exploring programming, data analysis, and human-centred approaches to technology.
-
-### Creative
-
-A collection of visual art and creative projects developed through my independent practice, Roohi Studio.
-
-### Passion Projects
-
-Personal projects driven by curiosity, experimentation, and creative problem-solving.
-
-### About
-
-An overview of my academic background, professional experience, interests, and career direction.
-
-## Built With
-
-This website was designed and developed using:
-
-- HTML5
-- CSS3
-- JavaScript
-- Visual Studio Code
-- Git & GitHub
-- GitHub Pages
-
-The website features a responsive, multi-page layout with custom styling and interactive elements.
-
-## Project Structure
-
-```text
-urooj_portfolio/
-├── index.html
-├── work.html
-├── coursework.html
-├── creative.html
-├── passion.html
-├── about.html
-├── style.css
-├── site.js
-├── images/
-└── projects/
-```
-
-## Featured Data Analysis Project
-
-### Toronto Public Access AED Locations
-
-A Python and Pandas analysis of the City of Toronto's 2025 Automated External Defibrillator (AED) Locations dataset.
-
-The project explores data completeness, equipment distribution, and location patterns using publicly available municipal data.
-
-[View Project Repository](https://github.com/uroojsyed/AED-2025-Data-Analysis)
-
-## Connect
-
-- [LinkedIn](https://www.linkedin.com/in/uroojabidsyed)
-- [GitHub](https://github.com/uroojsyed)
-- [Roohi Studio](https://www.instagram.com/roohistudio/)
-- Email: urooj.syed@mail.utoronto.ca
-
----
-
-© 2026 Urooj Syed. Designed with intention.
+The complete-site archive can also be extracted into a new directory and previewed on its own. Neither archive contains .git or the private individual progress reports. GitHub is not changed until you commit and push.
